@@ -1,0 +1,685 @@
+/* ===================================
+   RESPONSIVE.CSS - Comprehensive Responsive Design
+   Cold Storage Fishes Website
+   ================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ===================================
+   ROOT VARIABLES - Mobile First
+   ================================== */
+:root {
+    /* Responsive Spacing */
+    --section-padding: 2rem 1rem;
+    --container-max-width: 1200px;
+    --container-padding: 0 1rem;
+    
+    /* Responsive Typography */
+    --h1-size: 2rem;
+    --h2-size: 1.5rem;
+    --h3-size: 1.25rem;
+    --p-size: 0.9rem;
+    
+    /* Navigation */
+    --nav-height: 70px;
+    --nav-padding: 1rem;
+    
+    /* Grid Gaps */
+    --grid-gap: 1rem;
+    --card-gap: 1rem;
+}
+
+/* ===================================
+   BASE RESPONSIVE STYLES
+   ================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-size: var(--p-size);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container,
+.container1 {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: var(--container-padding);
+    width: 100%;
+}
+
+/* ===================================
+   RESPONSIVE NAVIGATION
+   ================================== */
+
+/* Mobile Navigation */
+.navbar {
+    position: relative;
+    width: 100%;
+    padding: var(--nav-padding);
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 0 !important;
+}
+
+.navbar .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(15px);
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.navbar .links.active {
+    display: flex;
+}
+
+.navbar .links a {
+    padding: 0.8rem 1rem;
+    margin: 0.2rem 0;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #2c5282;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(74, 158, 255, 0.1);
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: #2c5282;
+    margin: 5px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* ===================================
+   RESPONSIVE HERO SECTION
+   ================================== */
+.hero {
+    padding: 4rem 1rem 3rem;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h2 {
+    font-size: var(--h1-size);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 90%;
+}
+
+.cta-button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+/* ===================================
+   RESPONSIVE GRID LAYOUTS
+   ================================== */
+
+/* Features Grid */
+.features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap);
+    margin-top: 2rem;
+    padding: 0 1rem;
+}
+
+.feature-card {
+    padding: 1.5rem;
+    margin: 0 auto;
+    max-width: 350px;
+    width: 100%;
+}
+
+.feature-card h3 {
+    font-size: var(--h3-size);
+}
+
+.feature-card p {
+    font-size: var(--p-size);
+}
+
+/* Main Content Grid */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1rem;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--card-gap);
+    justify-items: center;
+}
+
+.product-card {
+    max-width: 250px;
+    width: 100%;
+}
+
+.product-image img {
+    width: 150px;
+    height: 150px;
+    border-width: 10px;
+}
+
+/* Process Grid */
+.process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--card-gap);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.process-card {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    justify-items: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.stats-card {
+    width: 150px;
+    height: 150px;
+    border-width: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stats-card h4 {
+    font-size: 1.2rem;
+}
+
+.stats-card p {
+    font-size: 0.8rem;
+}
+
+/* ===================================
+   RESPONSIVE FOOTER
+   ================================== */
+footer {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.footer-links {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.footer-cta {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* ===================================
+   RESPONSIVE TYPOGRAPHY
+   ================================== */
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: var(--h1-size); }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); }
+
+p {
+    font-size: var(--p-size);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* ===================================
+   RESPONSIVE IMAGES
+   ================================== */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero {
+    background-attachment: scroll; /* Better performance on mobile */
+}
+
+/* ===================================
+   TOUCH-FRIENDLY ELEMENTS
+   ================================== */
+button, .btn, .cta-button, .footer-cta {
+    min-height: 44px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.product-card, .feature-card, .process-card, .stats-card {
+    touch-action: manipulation;
+    transition: all 0.3s ease;
+}
+
+/* ===================================
+   TABLET STYLES (768px and up)
+   ================================== */
+@media (min-width: 768px) {
+    :root {
+        --section-padding: 3rem 2rem;
+        --container-padding: 0 2rem;
+        --h1-size: 2.5rem;
+        --h2-size: 2rem;
+        --h3-size: 1.5rem;
+        --p-size: 1rem;
+        --grid-gap: 2rem;
+        --card-gap: 2rem;
+    }
+
+    /* Navigation for Tablets */
+    .mobile-menu-toggle {
+        display: none;
+    }
+
+    .navbar .links {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        background: none;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .navbar .links a {
+        padding: 0.5rem 1rem;
+        margin: 0 0.25rem;
+        font-size: 1rem;
+    }
+
+    .navbar {
+        border-radius: 45px !important;
+        width: 90%;
+        padding: 10px 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 6rem 2rem 4rem;
+        min-height: 80vh;
+    }
+
+    .hero h2 {
+        font-size: 3rem;
+    }
+
+    .hero p {
+        font-size: 1.3rem;
+        max-width: 70%;
+    }
+
+    /* Grid Layouts for Tablets */
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        padding: 0 2rem;
+    }
+
+    .main-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 3rem 2rem;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .product-image img {
+        width: 180px;
+        height: 180px;
+        border-width: 15px;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        max-width: 800px;
+    }
+
+    .process-card {
+        max-width: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        max-width: 1000px;
+    }
+
+    .stats-card {
+        width: 200px;
+        height: 200px;
+        border-width: 15px;
+        padding: 1.5rem;
+    }
+
+    .stats-card h4 {
+        font-size: 1.8rem;
+    }
+
+    .stats-card p {
+        font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        padding: 2rem;
+    }
+
+    .footer-links {
+        flex-direction: row;
+        gap: 2rem;
+    }
+}
+
+/* ===================================
+   DESKTOP STYLES (1024px and up)
+   ================================== */
+@media (min-width: 1024px) {
+    :root {
+        --section-padding: 4rem 2rem;
+        --h1-size: 3rem;
+        --h2-size: 2.5rem;
+        --h3-size: 1.75rem;
+        --p-size: 1.1rem;
+        --grid-gap: 3rem;
+        --card-gap: 3rem;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 6rem 2rem;
+        min-height: 85vh;
+    }
+
+    .hero h2 {
+        font-size: 3.5rem;
+    }
+
+    .hero p {
+        font-size: 1.4rem;
+        max-width: 60%;
+    }
+
+    /* Grid Layouts for Desktop */
+    .features {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+        max-width: 1200px;
+    }
+
+    .process-card {
+        padding: 2rem;
+    }
+
+    .stats-card {
+        width: 250px;
+        height: 250px;
+        border-width: 20px;
+        padding: 2rem;
+    }
+
+    .stats-card h4 {
+        font-size: 2rem;
+    }
+
+    .stats-card p {
+        font-size: 1rem;
+    }
+}
+
+/* ===================================
+   LARGE DESKTOP STYLES (1440px and up)
+   ================================== */
+@media (min-width: 1440px) {
+    :root {
+        --container-max-width: 1400px;
+        --h1-size: 3.5rem;
+        --h2-size: 3rem;
+        --h3-size: 2rem;
+        --p-size: 1.2rem;
+    }
+
+    .hero h2 {
+        font-size: 4rem;
+    }
+
+    .hero p {
+        font-size: 1.5rem;
+    }
+
+    .stats-card {
+        width: 270px;
+        height: 270px;
+    }
+
+    .stats-card h4 {
+        font-size: 2.2rem;
+    }
+}
+
+/* ===================================
+   HIGH DPI / RETINA DISPLAYS
+   ================================== */
+@media (-webkit-min-device-pixel-ratio: 2),
+       (min-resolution: 2dppx) {
+    .hero,
+    .process::before {
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+/* ===================================
+   ACCESSIBILITY & MOTION PREFERENCES
+   ================================== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===================================
+   LANDSCAPE ORIENTATION (Mobile)
+   ================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: 100vh;
+        padding: 2rem 1rem;
+    }
+    
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+}
+
+/* ===================================
+   PRINT STYLES
+   ================================== */
+@media print {
+    .navbar,
+    .mobile-menu-toggle,
+    footer,
+    .cta-button,
+    .footer-cta {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.4;
+        color: black;
+        background: white;
+    }
+    
+    .hero {
+        background: none;
+        color: black;
+        padding: 1rem;
+    }
+    
+    .container,
+    .container1 {
+        max-width: none;
+        padding: 0;
+    }
+}
+
+/* ===================================
+   RESPONSIVE UTILITIES
+   ================================== */
+
+/* Visibility Classes */
+.mobile-only {
+    display: block;
+}
+
+.tablet-up,
+.desktop-up {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .mobile-only {
+        display: none;
+    }
+    
+    .tablet-up {
+        display: block;
+    }
+}
+
+@media (min-width: 1024px) {
+    .desktop-up {
+        display: block;
+    }
+    
+    .tablet-only {
+        display: none;
+    }
+}
+
+/* Responsive Spacing */
+.section-padding {
+    padding: var(--section-padding);
+}
+
+.container-padding {
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+}
+
+/* Responsive Text Alignment */
+.text-center-mobile {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .text-center-mobile {
+        text-align: left;
+    }
+}
